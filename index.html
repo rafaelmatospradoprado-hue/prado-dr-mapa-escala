@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mapa da escala em tráfego | Rafael Prado</title>
+<style>
+:root{--bg:#0e0b08;--card:#1a140e;--tx:#f4ede5;--mut:#b9a994;--acc:#ff8a1f}
+*{box-sizing:border-box}
+html{background:#0e0b08}
+body{margin:0;background:radial-gradient(1400px 800px at 50% 0%,#2b1a0b 0%,var(--bg) 62%) fixed;color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:16px 16px 4px;max-width:1400px;margin:0 auto}
+.brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:800}
+h1{font-size:24px;margin:4px 0 2px;line-height:1.2}
+.sub{color:var(--mut);font-size:14px;margin:0 0 10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{background:var(--card);color:var(--tx);border:1px solid #3a2c1e;border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer}
+button:hover{border-color:var(--acc);color:var(--acc)}
+.hint{color:var(--mut);font-size:12.5px;margin:8px 0 0}
+.stage{overflow:auto;padding:10px 12px 60px;-webkit-overflow-scrolling:touch}
+#wrap{position:relative;margin:0 auto}
+#cv{position:absolute;left:0;top:0;transform-origin:0 0}
+#lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.n{position:absolute;display:none;border-radius:14px;padding:9px 13px;font-size:14.5px;line-height:1.35;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--tx);cursor:default;transition:box-shadow .15s}
+.n .d{display:block;white-space:pre-line;font-weight:400;color:var(--mut);font-size:12.8px;margin-top:3px}
+.n.has{cursor:pointer;font-weight:600;padding-right:30px}
+.n.has::after{content:"+";position:absolute;right:9px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:var(--c);color:#1a1208;font-size:14px;line-height:18px;text-align:center;font-weight:800}
+.n.has.open::after{content:"\2212"}
+.n.has:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.n.l1{background:var(--c);color:#1a1208;font-size:16px;font-weight:800;border-radius:999px;padding:11px 36px 11px 18px}
+.n.l1.has::after{background:#1a1208;color:var(--c)}
+.n.root{background:linear-gradient(135deg,#ff8a1f,#ff5a00);border:3px solid #ffd2a3;color:#1a0d02;border-radius:24px;text-align:center;font-size:24px;font-weight:900;padding:18px 16px;box-shadow:0 0 40px rgba(255,138,31,.35);cursor:default}
+.n.root small{display:block;font-size:13px;font-weight:600;margin-top:4px;color:#3a1c05}
+.n.w{border-style:dashed;color:#ffd27a}
+.n.w .d{color:#d9b567}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}.tabs button.on{background:var(--acc);color:#1a1208;border-color:var(--acc);font-weight:700}
+footer{max-width:1400px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Rafael Prado, gestor de tráfego</div>
+  <h1 id="ttl"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="tabs"><button>Mapa 1: Teste</button><button>Mapa 2: Leitura e isolamento</button><button>Mapa 3: Escala</button><button>Bônus: Cenários</button></div>
+  <div class="bar">
+    <button id="openAll">Abrir tudo</button>
+    <button id="closeAll">Fechar tudo</button>
+    <button id="zin">+</button><button id="zout">&minus;</button><button id="fit">Ajustar</button>
+  </div>
+  <p class="hint">Toque nos blocos com + para abrir. Arraste pra navegar. ⚠ marca risco ou ponto de aula avançada.</p>
+</header>
+<div class="stage"><div id="wrap"><div id="cv"><svg id="lines"></svg></div></div></div>
+<footer>Material de mentoria. Feito e revisado por Rafael Prado, gestor de tráfego. Aula avançada: André.</footer>
+<script>
+const MAPS=[
+{id:'m1',tab:'Mapa 1: Teste',title:'Mapa da escala em tráfego | Mapa 1: Teste de criativo',sub:'Como testar uma oferta de low ticket BR, ticket de R$47 a R$97. Cada ponto traz o como e o porquê.',root:'Mapa 1',rootSub:'Teste de criativo',data:[
+{c:'#ff8a1f',t:'1. Princípio: dinheiro é velocidade',k:[
+ {t:'Mais caixa, teste mais rápido',d:'Como: com mais caixa você sobe mais criativo ao mesmo tempo.\nPor quê: quanto antes você sabe se a oferta vende, mais tempo economiza.'},
+ {t:'Nada supera o volume',d:'Como: é melhor investir em volume de criativo do que em volume de verba.\nPor quê: o criativo é a variável que mais muda o resultado.'},
+ {t:'O teste só diz se a oferta vende',d:'Como: você testa só o front.\nPor quê: o lucro do low ticket vem do back-end, não do front.'}]},
+{c:'#4ade80',t:'2. Quantos criativos',k:[
+ {t:'30 é o mínimo',d:'Como: o rigor fica em 30 criativos diferentes por oferta.\nPor quê: quem testa com 20 ainda está brincando de fazer.'},
+ {t:'Tolerância: subir com 20',d:'Como: se o mentorado ainda não tem os 30 prontos, pode começar com 20 e seguir produzindo.\nPor quê: ele já quer subir campanha, e dá pra subir enquanto termina o resto. A oferta só conta como testada com 30.'},
+ {t:'Resultado esperado: 2 a 5 vencedores',d:'Como: de 30 criativos, espera-se 2 a 5 validados.\nPor quê: com volume, mesmo uma execução imperfeita acha vencedores.'},
+ {t:'Produção: sem IA',d:'Como: a gente não usa IA pra produzir os criativos.\nPor quê: é a regra do método: produção sem IA.'}]},
+{c:'#c084fc',t:'3. Estrutura de pouca verba',k:[
+ {t:'3 campanhas x 1 conjunto x 10 criativos',d:'Como: 3 campanhas, cada uma com 1 conjunto e 10 criativos, 30 no total.\nPor quê: pulveriza a verba pra testar 30 anúncios gastando pouco.'},
+ {t:'R$30 a R$35 por campanha',d:'Como: cerca de R$100 por dia no total, cerca de R$200 em 48h.\nPor quê: faixa pensada pra ticket de R$47 a R$97.'},
+ {t:'Formatos: os da oferta modelada',d:'Como: prioriza os formatos e a estrutura de criativo que a oferta principal que você modelou está usando.\nPor quê: ela já provou que vende assim.'}]},
+{c:'#fbbf24',t:'4. Estrutura de mais verba',k:[
+ {t:'10 campanhas x 1 conjunto x 3 criativos',d:'Como: 10 campanhas com 3 criativos cada, 30 no total.\nPor quê: pulveriza menos a verba por conjunto e acelera o resultado.'},
+ {t:'R$30 a R$35 por campanha',d:'Como: cerca de R$300 por dia, cerca de R$600 em 48h.\nPor quê: com mais caixa a oferta é testada em 2 dias.'},
+ {t:'Quanto verba, quantos por conjunto',d:'Como: pouca verba sobe 3 campanhas com 10 criativos cada. Mais verba sobe 10 campanhas com 3 criativos cada.\nPor quê: são as duas estruturas que a gente ensina, ligadas ao caixa do mentorado.'}]},
+{c:'#f87171',t:'5. Configuração da campanha',k:[
+ {t:'Objetivo de vendas, evento IC',d:'Como: campanha de conversão otimizada para Initiate Checkout.\nPor quê: o IC dá amostragem pro algoritmo aprender quem chega no checkout.'},
+ {t:'Público aberto (Advantage+)',d:'Como: sem interesses, 1 conjunto por campanha.\nPor quê: dá liberdade pro Meta achar sozinho quem gera IC.'},
+ {t:'Observação: nicho muito específico',d:'Como: só se o produto for muito nichado, testa um conjunto de interesse.\nPor quê: o interesse exato ajuda o Meta no começo. Fora isso, fica no aberto.'},
+ {t:'CBO ou ABO: tanto faz no teste',d:'Como: com 1 conjunto por campanha a diferença é nula. Na estrutura avançada, a gente vê com o tempo se a conta funciona melhor em CBO ou em ABO.\nPor quê: o teste só precisa de leitura, e o melhor formato depende da conta.'},
+ {t:'Posicionamento automático',d:'Como: automático, como posicionamento de teste.\nPor quê: regra por posicionamento só entra depois de validar, na aula avançada com o André.'}]},
+{c:'#2dd4bf',t:'6. Pontos de contato',k:[
+ {t:'Formatos',d:'Como: segue os formatos que a oferta modelada usa.\nPor quê: cada formato toca um tipo de pessoa, e a oferta original já mostrou quais funcionam.'},
+ {t:'O ângulo da copy define o ponto de contato',d:'Como: cada ponto de contato é o que a pessoa vê até comprar, e vem do ângulo da copy: desconto, benefício, intuitivo e outros.\nPor quê: a pessoa precisa ver ângulos diferentes antes de comprar, e a ordem em que ela vê é aleatória.'},
+ {t:'O ecossistema',d:'Como: um anúncio não vende, mas gera IC, e outro vende. Os dois ficam ligados.\nPor quê: quem desliga os que só geram IC derruba o CPA dos que vendem.'},
+ {t:'Frequência de 2,2 a 2,5',d:'Como: olha a frequência no gerenciador. Pela experiência do Rafael, as ofertas que escalam ficam por volta de 2,2 a 2,5.\nPor quê: é o sinal de que a pessoa viu os pontos de contato necessários e está comprando.'}]},
+{c:'#60a5fa',t:'7. As 48 horas',k:[
+ {t:'Não pausa antes de 48h',d:'Como: nenhuma alteração por no mínimo 48 horas.\nPor quê: nas primeiras 24h o Meta só está coletando amostragem.'},
+ {t:'Como o Meta aprende',d:'Como: de 1.000 pessoas que veem, 100 vão pra página e 3 fazem IC. Ele busca gente parecida com esses 3.\nPor quê: o IC é o dado de maior peso.'},
+ {t:'Caso do dia 2',d:'Como: no 1º dia nenhuma venda, no 2º dia cerca de R$1.000 de faturamento e R$700 de lucro.\nPor quê: o resultado oscila, e matar cedo faz perder o dia bom.'},
+ {t:'Ansiedade de topo de funil',d:'Como: pausar com 7 horas ou R$12 gastos.\nPor quê: impede o Meta de otimizar e destrói o ROI.'}]},
+{c:'#a3e635',t:'8. Quando a oferta está testada',k:[
+ {t:'Muito criativo',d:'Como: 30 criativos rodados.\nPor quê: menos que isso não prova que a oferta não vende.'},
+ {t:'Conta boa',d:'Como: o teste roda em conta de qualidade, conforme a Aula 0.\nPor quê: conta ruim distorce a leitura.'},
+ {t:'Mais de uma conta, se a conta for fraca',d:'Como: conforme a qualidade da conta, testa também em outra.\nPor quê: não dá pra descartar a oferta por problema de conta.'},
+ {t:'Faca nela',d:'Como: depois de ajustar criativo, página e isolamento, se a oferta continua no 0x0 ou no prejuízo, descarta.\nPor quê: nenhuma estrutura de tráfego salva oferta ruim.'}]}
+]},
+{id:'m2',tab:'Mapa 2: Leitura e isolamento',title:'Mapa da escala em tráfego | Mapa 2: Leitura, corte e isolamento',sub:'O que olhar depois das 48h, quem desliga, quem vence e como isolar. Cada ponto traz o como e o porquê.',root:'Mapa 2',rootSub:'Leitura, corte e isolamento',data:[
+{c:'#ff8a1f',t:'1. A métrica principal: IC',k:[
+ {t:'IC é a métrica de corte',d:'Como: no teste você olha o custo por Initiate Checkout.\nPor quê: se há IC, o anúncio está trazendo gente e a página está convertendo.'},
+ {t:'Não é vender',d:'Como: com ticket de front baixo, a venda sozinha não é a métrica do teste.\nPor quê: você valida a oferta com venda e com IC juntos.'},
+ {t:'Regra dos 10% do ticket',d:'Como: o custo por IC pode ir até 10% do ticket. Ticket R$47: R$4,70. Ticket R$97: R$9,70.\nPor quê: acima disso o funil tem gargalo e o CPA não fecha.'}]},
+{c:'#4ade80',t:'2. Quem desliga e quem mantém',k:[
+ {t:'Vendeu e estourou o CPA: mata',d:'Como: ex.: gastou R$52 pra vender um produto de R$47.\nPor quê: manter achando que vai otimizar não funciona, ele não otimiza.'},
+ {t:'IC dentro do limite: mantém',d:'Como: o anúncio com custo de IC até 10% do ticket continua ligado.\nPor quê: ele pode estar construindo o ecossistema.'},
+ {t:'IC caro e sem venda: desliga',d:'Como: depois das 48h, anúncio com IC acima do limite sai.\nPor quê: gastou o teste e não gerou intenção de compra.'}]},
+{c:'#c084fc',t:'3. Diagnóstico: criativo, página ou oferta',k:[
+ {t:'Erro no criativo',d:'Como: CTR abaixo de 2% e custo por visualização da página acima de R$1,30, com IC caro.\nPor quê: poucas pessoas clicam e chegam na página.'},
+ {t:'Erro na página ou oferta',d:'Como: CTR alto (ex.: 5%) e visualização barata (ex.: R$0,87), mas IC caro.\nPor quê: o anúncio funciona e a página não convence ou a oferta está mal explicada.'},
+ {t:'Ordem de leitura',d:'Como: 1º custo por IC. Se caro, CTR e custo por visualização.\nPor quê: o IC resume o funil inteiro e os outros dois apontam onde quebrou.'},
+ {t:'CPM e Clarity não mandam',d:'Como: CPM e Clarity não decidem o corte.\nPor quê: o que decide é o resultado no gerenciador.'}]},
+{c:'#fbbf24',t:'4. Quem é vencedor',k:[
+ {t:'Venda dentro do CPA',d:'Como: o anúncio vende e mantém o CPA com algum volume.\nPor quê: provou que é viável financeiramente.'},
+ {t:'Vender 2 dias com lucro',d:'Como: pra validar um criativo, ele vende por 2 dias com lucro.\nPor quê: um dia só pode ser sorte do leilão.'},
+ {t:'CPA limite: aula avançada',w:1,d:'Como: a conta do CPA limite vem na aula avançada, com o André.\nPor quê: aqui o ticket é só a referência inicial.'}]},
+{c:'#f87171',t:'5. Isolamento 1-1-1',k:[
+ {t:'Cria a campanha isolada',d:'Como: 1 campanha, 1 conjunto e 1 anúncio, só com o vencedor.\nPor quê: 100% da verba vai pro anúncio campeão.'},
+ {t:'Desliga o que não converteu',d:'Como: na campanha antiga, desliga quem estourou o CPA.\nPor quê: limpa a campanha de teste.'},
+ {t:'Orçamento inicial',d:'Como: R$30 a R$35 por dia.\nPor quê: mesma faixa do teste, sem salto.'},
+ {t:'Toda campanha nasceu pra virar 1-1-1',d:'Como: esse é o destino do criativo validado.\nPor quê: dá controle e leitura limpa de cada anúncio.'}]},
+{c:'#2dd4bf',t:'6. A exceção do 1-1-3',k:[
+ {t:'Quando não isolar',d:'Como: se 2 ou 3 criativos da campanha vendem dentro do CPA, a campanha continua 1-1-3 ou 1-1-2.\nPor quê: isolar só um mata a operação, porque tira pontos de contato.'},
+ {t:'Exemplo: A com 3 vendas, B com 2, C com 1',d:'Como: todos mantêm o CPA, então ficam juntos.\nPor quê: tirar B e C remove pontos de contato e o A pode parar de vender.'}]},
+{c:'#60a5fa',t:'7. Quando matar uma campanha validada',k:[
+ {t:'7 dias seguidos sem vender',d:'Como: só mata a campanha validada depois de 7 dias sem vender.\nPor quê: a oscilação diária é normal.'},
+ {t:'Se ainda gera IC em volume',d:'Como: mantém com verba menor, em torno de R$15.\nPor quê: ela continua sendo ponto de contato e ajuda as outras a vender.'}]},
+{c:'#a3e635',t:'8. Erros que quebram a leitura',k:[
+ {t:'Matar antes de 48h',d:'Como: espera a janela completa.\nPor quê: o algoritmo ainda está aprendendo.'},
+ {t:'Isolar tirando o ecossistema',d:'Como: confere se há mais de um vencedor antes de isolar.\nPor quê: o ecossistema sustenta as vendas.'},
+ {t:'Escalar verba antes de criativo',d:'Como: primeiro volume de criativo. Isso é o Mapa 3.\nPor quê: verba em poucos anúncios satura rápido e dispara o CPA.'},
+ {t:'Insistir em oferta ruim',d:'Como: depois do teste e do isolamento, descarta.\nPor quê: oferta ruim não se resolve com estrutura.'}]}
+]},
+{id:'m3',tab:'Mapa 3: Escala',title:'Mapa da escala em tráfego | Mapa 3: Escala',sub:'Da primeira escala até multiplicar campanhas e contas. Cada ponto traz o como e o porquê.',root:'Mapa 3',rootSub:'Escala em tráfego',data:[
+{c:'#ff8a1f',t:'1. Regra mãe: criativo antes de verba',k:[
+ {t:'Nunca comece escalando verba',d:'Como: comece subindo volume de criativo validado.\nPor quê: verba em poucos anúncios satura o criativo e estoura o CPA.'},
+ {t:'Escala por volume de criativo',d:'Como: sobe lotes de criativos novos em campanhas 1-1-3 ou 1-1-5, com R$30 a R$35 cada.\nPor quê: distribui o gasto e mantém o CPA estável.'},
+ {t:'Mínimo de 25 criativos por semana',d:'Como: depois de vender e validar, o mentorado sobe no mínimo 25 criativos por semana.\nPor quê: a escala nível 1 é por volume de criativo.'}]},
+{c:'#4ade80',t:'2. Escala diária (day trade de verba)',k:[
+ {t:'Subir a partir da 2ª venda',d:'Como: depois da 2ª venda no dia, sobe o orçamento proporcional ao faturado, ex.: de R$35 pra R$60.\nPor quê: aproveita o dia em que o leilão está entregando.'},
+ {t:'Se o IC do dia estourar',d:'Como: compara com a média dos últimos 7 dias, ex.: R$12 contra R$5, e reduz pra R$15.\nPor quê: protege o caixa no dia ruim.'},
+ {t:'Reset à meia-noite',d:'Como: volta ao orçamento original.\nPor quê: o leilão muda a cada dia.'},
+ {t:'Intraday é trabalho de gestor',d:'Como: a escala diária não é pra todo mundo, é pra quem é gestor de tráfego e acompanha o dia. Tem que ter tempo e querer ganhar dinheiro.\nPor quê: quem escala tem previsibilidade de caixa e orçamento.'},
+ {t:'O que o gestor olha no dia',d:'Como: o custo por IC do dia contra a média dos últimos 7 dias, as vendas e a frequência (2,2 a 2,5).\nPor quê: o IC resume o funil e a frequência mostra se os pontos de contato estão batendo.'},
+ {t:'Remanejar verba',d:'Como: quando o IC do dia estoura, baixa a campanha pra R$15 e redireciona a verba pra campanha que está performando melhor no dia.\nPor quê: o leilão oscila no dia, e o dinheiro vai pra onde converte.'},
+ {t:'Proteção, não garantia',w:1,d:'Como: o Meta pode gastar acima do orçamento diário em alguns dias.\nPor quê: então subir verba depois de faturar não garante lucro no dia.'}]},
+{c:'#c084fc',t:'3. Escala progressiva',k:[
+ {t:'Gatilho: 7 dias no CPA',d:'Como: a campanha mantém o CPA por 7 dias seguidos.\nPor quê: provou estabilidade pra suportar mais verba.'},
+ {t:'Degraus',d:'Como: R$35 pra R$60, depois R$100, cada degrau após mais 7 dias no CPA.\nPor quê: sobe aos poucos sem estourar o CPA.'},
+ {t:'Se estourar no dia',d:'Como: reduz pra R$15 à noite e reseta à meia-noite.\nPor quê: trava o gasto no dia ruim.'}]},
+{c:'#fbbf24',t:'4. Limite do ticket baixo',k:[
+ {t:'Ticket de R$27 não escala verba',d:'Como: escala com back-end forte, upsell e volume de criativos, e não subindo orçamento.\nPor quê: subir verba estoura o CPA rápido.'},
+ {t:'Ticket médio manda',d:'Como: o ideal é a oferta já ter ticket médio de R$47 pra cima.\nPor quê: sem ticket médio bom, a escala não paga.'}]},
+{c:'#f87171',t:'5. Bid cap: módulo avançado',k:[
+ {t:'Aula de bid cap: módulo avançado',w:1,d:'Como: bid cap tem aula e mapa mental próprios, no módulo avançado.\nPor quê: é uma estratégia de risco que exige leitura e caixa. Não entra na escala nível 1.'},
+ {t:'Só depois de validar',d:'Como: nunca testa em bid cap. Só duplica um 1-1-1 que já vendeu.\nPor quê: testar em bid trava a campanha por falta de dado.'}]},
+{c:'#2dd4bf',t:'6. Cost cap: módulo avançado',k:[
+ {t:'Cost cap merece atenção',w:1,d:'Como: cost cap também fica na aula avançada.\nPor quê: exige o CPA médio da conta e leitura de leilão.'},
+ {t:'Cost cap é só cash flow',d:'Como: dentro do 5 vira 15, ele entra só como fluxo de caixa.\nPor quê: não é a estrutura principal da escala.'}]},
+{c:'#60a5fa',t:'7. Multiplicar campanhas (5 vira 15)',k:[
+ {t:'5 criativos x 3 estruturas',d:'Como: cada criativo validado sobe em 3 estruturas, então 5 criativos viram 15 campanhas.\nPor quê: extrai mais do mesmo anúncio em fatias diferentes do leilão.'},
+ {t:'Estruturas avançadas depois',w:1,d:'Como: as estruturas de lance ficam no módulo avançado.\nPor quê: aqui o foco é entender a lógica de multiplicar.'}]},
+{c:'#a3e635',t:'8. Contas lateralizadas',k:[
+ {t:'Matriz testa, lateral escala',d:'Como: a conta matriz testa. Cria 2 a 3 contas só pra escalar.\nPor quê: elas nascem sem o histórico de teste que não vendeu.'},
+ {t:'Mesmo pixel',d:'Como: as lateralizadas usam o pixel da matriz.\nPor quê: já nascem com os dados dos compradores.'},
+ {t:'Só criativos campeões em 1-1-1',d:'Como: nada de teste nelas.\nPor quê: previsibilidade, a conta nasce limpa.'},
+ {t:'Aula avançada com o André',w:1,d:'Como: criação, proteção e risco de queda ficam no módulo avançado.\nPor quê: aqui só entra a ideia.'}]}
+]}
+,{id:'m4',tab:'Bônus: Cenários',title:'Mapa da escala em tráfego | Bônus: Cenários',sub:'Cenários na prática: o que fazer com cada anúncio, como e por quê.',root:'Bônus',rootSub:'Cenários na prática',data:[
+{c:'#ff8a1f',t:'Cenário 1: ticket R$47',k:[
+ {t:'Régua',d:'IC máximo de R$4,70 (10% do ticket). CPA limite de R$47. Teste de 48h, estrutura de pouca verba.'},
+ {t:'A: R$60, 14 IC (R$4,29), 1 venda',d:'Decisão: desliga.\nComo: pausa depois das 48h.\nPor quê: vendeu, mas o CPA foi R$60 e estourou o limite de R$47. Manter achando que vai otimizar não funciona.'},
+ {t:'B: R$30, 8 IC (R$3,75), sem venda',d:'Decisão: mantém no teste.\nComo: deixa no conjunto original, sem isolar.\nPor quê: IC barato dentro do limite é ponto de contato, e ajuda os outros a vender.'},
+ {t:'C: R$25, 3 IC (R$8,33), sem venda',d:'Decisão: desliga.\nComo: pausa depois das 48h.\nPor quê: IC acima de R$4,70 e nenhuma venda.'},
+ {t:'D: R$40, 9 IC (R$4,44), 1 venda',d:'Decisão: isola no 1-1-1.\nComo: nova campanha com só o D, R$30 a R$35 por dia.\nPor quê: vendeu com CPA de R$40, abaixo do limite. Só ele vai pro 1-1-1.'}]},
+{c:'#4ade80',t:'Cenário 2: ticket R$97, exceção do 1-1-3',k:[
+ {t:'Régua',d:'IC máximo de R$9,70. CPA limite de R$97. Campanha 1-1-3 depois de 48h.'},
+ {t:'A: R$85, 10 IC (R$8,50), 2 vendas',d:'Decisão: fica.\nComo: mantém a campanha 1-1-3.\nPor quê: CPA de R$42,50, bem abaixo do limite.'},
+ {t:'B: R$40, 5 IC (R$8,00), 1 venda',d:'Decisão: fica.\nComo: continua na mesma campanha.\nPor quê: CPA de R$40 também dentro do limite. Com 2 vencedores, não isola só um.'},
+ {t:'C: R$30, 4 IC (R$7,50), sem venda',d:'Decisão: fica.\nComo: continua na campanha.\nPor quê: IC barato é ponto de contato e ajuda A e B.'},
+ {t:'Quem vai pro 1-1-1: ninguém',d:'Como: a campanha continua 1-1-3.\nPor quê: tirar B e C tira pontos de contato, e o A pode parar de vender.'}]},
+{c:'#c084fc',t:'Cenário 3: ticket R$47, diagnóstico',k:[
+ {t:'Régua',d:'IC máximo de R$4,70. Erro de criativo: CTR abaixo de 2% e visualização acima de R$1,30. Erro de página ou oferta: CTR alto, visualização barata e IC caro.'},
+ {t:'X: R$50, CTR 1,4%, visualização R$2,10, IC R$16,67',d:'Decisão: troca o criativo.\nComo: desliga o X e sobe criativo novo.\nPor quê: poucas pessoas clicam e chegam na página, então o erro está no criativo.'},
+ {t:'Y: R$50, CTR 4,8%, visualização R$0,85, IC R$16,67',d:'Decisão: mantém o criativo e mexe na página ou na oferta.\nComo: revisa a página e a explicação da oferta.\nPor quê: o criativo trouxe gente barata e a página não converteu.'}]},
+{c:'#fbbf24',t:'Gatilhos do dia',k:[
+ {t:'Sobe',d:'Como: a partir da 2ª venda no dia, sobe a verba proporcional ao faturado, ex.: R$35 pra R$60.\nPor quê: aproveita o dia bom.'},
+ {t:'Corta',d:'Como: IC do dia acima da média de 7 dias, ex.: R$12 contra R$5, baixa pra R$15 e redireciona a verba.\nPor quê: protege o caixa no dia ruim.'},
+ {t:'Reseta',d:'Como: volta ao orçamento original à meia-noite.\nPor quê: o leilão muda a cada dia.'},
+ {t:'Mantém com IC em volume',d:'Como: campanha sem venda mas com IC em volume segue com verba menor.\nPor quê: ela conscientiza e barateia os outros criativos.'},
+ {t:'Desliga',d:'Como: só mata a campanha validada depois de 7 dias seguidos sem vender.\nPor quê: a oscilação diária é normal.'}]}
+]}
+];
+const WD=[220,200,260,270,270,270],GX=56,GY=12;
+const cv=document.getElementById('cv'),wrap=document.getElementById('wrap'),svg=document.getElementById('lines');
+let scale=1,userScaled=false,size={w:0,h:0},root,ALL=[];
+function mk(it,depth,color,side,parent){
+  const n={depth,color,side,parent,open:false,children:[],it};
+  const el=document.createElement('div');
+  el.className='n'+(depth===1?' l1':'')+(it.w?' w':'')+(it.k?' has':'');
+  el.style.setProperty('--c',color);
+  const t=document.createElement('span');t.textContent=(it.w?'⚠ ':'')+it.t;el.appendChild(t);
+  if(it.d){const d=document.createElement('span');d.className='d';d.textContent=it.d;el.appendChild(d)}
+  cv.appendChild(el);n.el=el;
+  if(it.k){n.children=it.k.map(c=>mk(c,depth+1,color,side,n));el.addEventListener('click',()=>{n.open=!n.open;el.classList.toggle('open',n.open);layout()})}
+  return n;
+}
+function load(i){
+  const M=MAPS[i];
+  [...cv.querySelectorAll('.n')].forEach(e=>e.remove());
+  document.getElementById('ttl').textContent=M.title;
+  document.getElementById('sub').textContent=M.sub;
+  document.title=M.title+' | Rafael Prado';
+  document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  root={depth:0,open:true,children:[],el:document.createElement('div')};
+  root.el.className='n root';root.el.innerHTML=M.root+'<small>'+M.rootSub+'</small>';cv.appendChild(root.el);
+  const half=Math.ceil(M.data.length/2);
+  M.data.forEach((b,k)=>root.children.push(mk(b,1,b.c,k<half?1:-1,root)));
+  ALL=[];(function c(n){ALL.push(n);n.children.forEach(c)})(root);
+  userScaled=false;layout();
+}
+function W(d){return WD[Math.min(d,WD.length-1)]}
+function show(n){n.el.style.display='block';n.el.style.width=W(n.depth)+'px';n.h=n.el.offsetHeight;if(n.open)n.children.forEach(show)}
+function sumH(a){return a.reduce((s,x)=>s+x.sh,0)+Math.max(0,a.length-1)*GY}
+function measure(n){n.children.forEach(measure);n.sh=(n.open&&n.children.length)?Math.max(n.h,sumH(n.children)):n.h}
+function place(n,x,top){
+  n.x=x;n.y=top+(n.sh-n.h)/2;
+  if(n.open&&n.children.length){
+    const cd=W(n.depth+1);
+    const cx=n.side>0?n.x+W(n.depth)+GX:n.x-GX-cd;
+    let yy=top+(n.sh-sumH(n.children))/2;
+    n.children.forEach(ch=>{place(ch,cx,yy);yy+=ch.sh+GY});
+  }
+}
+function vis(n,f){f(n);if(n.open)n.children.forEach(c=>vis(c,f))}
+function layout(){
+  ALL.forEach(n=>n.el.style.display='none');
+  show(root);measure(root);
+  root.x=-W(0)/2;root.y=-root.h/2;
+  [1,-1].forEach(s=>{
+    const arr=root.children.filter(c=>c.side===s);
+    let yy=-sumH(arr)/2;
+    arr.forEach(c=>{const x=s>0?root.x+W(0)+GX:root.x-GX-W(1);place(c,x,yy);yy+=c.sh+GY});
+  });
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  vis(root,n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x+W(n.depth));y1=Math.max(y1,n.y+n.h)});
+  const P=20,ox=P-x0,oy=P-y0;
+  vis(root,n=>{n.el.style.left=(n.x+ox)+'px';n.el.style.top=(n.y+oy)+'px'});
+  size={w:x1-x0+2*P,h:y1-y0+2*P};
+  svg.setAttribute('width',size.w);svg.setAttribute('height',size.h);
+  let p='';
+  vis(root,n=>{
+    if(!n.open)return;
+    n.children.forEach(c=>{
+      const s=n===root?c.side:n.side;
+      const ax=s>0?n.x+W(n.depth):n.x,ay=n.y+n.h/2;
+      const bx=s>0?c.x:c.x+W(c.depth),by=c.y+c.h/2;
+      const mx=(ax+bx)/2;
+      const sw=c.depth===1?5:c.depth===2?3:2;
+      p+=`<path d="M${ax+ox},${ay+oy} C${mx+ox},${ay+oy} ${mx+ox},${by+oy} ${bx+ox},${by+oy}" fill="none" stroke="${c.color}" stroke-width="${sw}" stroke-linecap="round" opacity=".9"/>`;
+    });
+  });
+  svg.innerHTML=p;
+  apply();
+}
+function fitScale(){const avail=Math.max(280,document.documentElement.clientWidth-24);return Math.min(1,Math.max(.58,avail/size.w))}
+function apply(){
+  if(!userScaled)scale=fitScale();
+  cv.style.transform=`scale(${scale})`;
+  wrap.style.width=(size.w*scale)+'px';wrap.style.height=(size.h*scale)+'px';
+  const st=document.querySelector('.stage');st.scrollLeft=Math.max(0,(size.w*scale-st.clientWidth)/2);
+}
+function setAll(v){ALL.forEach(n=>{if(n.children.length&&n!==root){n.open=v;n.el.classList.toggle('open',v)}});layout()}
+document.getElementById('openAll').onclick=()=>{userScaled=false;setAll(true)};
+document.getElementById('closeAll').onclick=()=>{userScaled=false;setAll(false)};
+document.getElementById('zin').onclick=()=>{userScaled=true;scale=Math.min(2,scale*1.2);apply()};
+document.getElementById('zout').onclick=()=>{userScaled=true;scale=Math.max(.3,scale/1.2);apply()};
+document.getElementById('fit').onclick=()=>{userScaled=false;apply()};
+document.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>load(i));
+window.addEventListener('resize',()=>{if(!userScaled)apply()});
+load(0);
+
+</script>
+</body>
+</html>
